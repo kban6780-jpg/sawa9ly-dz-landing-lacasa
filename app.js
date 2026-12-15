@@ -525,7 +525,7 @@
         price: btn.dataset.productPrice || '',
         priceNum: parsePrice(btn.dataset.productPrice || ''),
         beforeNum: parsePrice(btn.dataset.productPrice || ''),
-        commission: 500,
+        commission: commissionFor(card),
         url: btn.href || '',
         id: btn.dataset.productId || key,
         img: imgEl2 ? (imgEl2.currentSrc || imgEl2.src || '') : ''
@@ -592,7 +592,8 @@
   // Commission is part of the customer's total: +500 DZD fixed on every product on this page.
   // data-product-price is the BEFORE price; the +500 is always shown on the card.
   function commissionFor(card) {
-    return 500;
+    var btn = card ? card.querySelector('[data-commission]') : null;
+    return btn ? Number(btn.dataset.commission || 500) : 500;
   }
   function finalPriceNum(card, beforeNum) {
     return (beforeNum || 0) + commissionFor(card);
